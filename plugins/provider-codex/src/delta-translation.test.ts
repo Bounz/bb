@@ -1845,14 +1845,11 @@ describe("codex error and warning translation", () => {
       startup({
         name: "notion",
         status: "failed",
-        error: "Auth required. Run `codex mcp login notion` to authenticate.",
+        error:
+          "The notion MCP server is not logged in. Run `codex mcp login notion`.",
+        failureReason: null,
       }),
-    ).toContainEqual(
-      expect.objectContaining({
-        type: "provider/warning",
-        mcpSignIn: { server: "notion" },
-      }),
-    );
+    ).toEqual([]);
 
     expect(startup({ name: "linear", status: "ready", error: null })).toEqual(
       [],
